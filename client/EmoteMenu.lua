@@ -916,6 +916,11 @@ function OpenEmoteMenu()
         return
     end
 
+    if UsesExternalMenu() then
+        TriggerEvent('rpemotes:client:openExternalMenu')
+        return
+    end
+
     local placementState = GetPlacementState()
 
     if placementState == PlacementState.PREVIEWING or placementState == PlacementState.WALKING then return end
@@ -1085,6 +1090,8 @@ local function convertRP()
 end
 
 function InitMenu()
+    if UsesExternalMenu() then return end
+
     while not (GetFavoriteEmotes and EmojiData and WalkMenuStart and GetKeyForCommand) do
         Wait(100)
     end

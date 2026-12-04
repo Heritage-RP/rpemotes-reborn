@@ -39,6 +39,7 @@ server_scripts {
 client_scripts {
     'NativeUI.lua',
     'client/Utils.lua',
+    'client/External.lua',
     'client/Bridge.lua',
     'client/AnimationList.lua',
     'client/AnimationListCustom.lua',
