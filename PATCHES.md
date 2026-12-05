@@ -9,4 +9,5 @@ sets its own values through convars or other resources (Heritage-RP/PRODUCTION-S
 |---|---|---|---|
 | Pointing on Y instead of B: B opens the portable device of the core (hrp-ip), one key per action (PRODUCTION-SERVER#414) | generic | no | `config.lua` |
 | Another resource's emote menu: exports `GetEmoteCatalog`, `Execute` (upstream commit 556d98f, same names and shapes: an update drops them), `GetEmoteBinds`, `SetEmoteBind`; convar `rpemotes:externalMenu` (0 by default: the menu of this resource) fires `rpemotes:client:openExternalMenu` instead of opening the menu (PRODUCTION-SERVER#998) | generic | candidate | `client/External.lua`, `client/EmoteMenu.lua`, `fxmanifest.lua`, `tests/**` |
+| `/mood <name>` sets the expression instead of clearing it, the saved expression comes back at spawn, `/mood` alone is refused without an error (PRODUCTION-SERVER#1016) | generic | no | `client/Expressions.lua`, `tests/lua/expressions_spec.lua` |
 | Documentation of the fork | generic | no | `PATCHES.md` |

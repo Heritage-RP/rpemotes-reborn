@@ -2,7 +2,7 @@ function SetPlayerPedExpression(expression, saveToKvp)
     local emote = ExpressionData[expression]
     if emote then
         SetFacialIdleAnimOverride(PlayerPedId(), emote.anim, 0)
-        if Config.PersistentExpression and saveToKvp then SetResourceKvp("expression", emote.anim) end
+        if Config.PersistentExpression and saveToKvp then SetResourceKvp("expression", expression) end
     else
         ClearFacialIdleAnimOverride(PlayerPedId())
         DeleteResourceKvp("expression")
@@ -11,7 +11,7 @@ end
 
 if Config.ExpressionsEnabled then
     RegisterCommand('mood', function(_source, args, _raw)
-        local expression = FirstToUpper(string.lower(args[1]))
+        local expression = FirstToUpper(string.lower(args[1] or ""))
         local emote = ExpressionData[expression]
         if emote then
             -- Check ACE permission
@@ -19,7 +19,7 @@ if Config.ExpressionsEnabled then
                 EmoteChatMessage("You don't have permission to use this expression")
                 return
             end
-            SetPlayerPedExpression(emote.anim, true)
+            SetPlayerPedExpression(expression, true)
         elseif expression == "Reset" then
             ClearFacialIdleAnimOverride(PlayerPedId())
             DeleteResourceKvp("expression")
