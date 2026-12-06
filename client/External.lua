@@ -14,7 +14,8 @@ end
 
 local catalogCache = nil
 
----Every emote (emotes, shared, expressions, walks, emojis) in one list, with the field names of this resource.
+---Every emote (emotes, shared, expressions, walks, emojis) in one list, with the field names of this resource. No
+---emoji when `Config.EmojiMenuEnabled` is false (convar `rpemotes:emojis`).
 ---@return table|nil entries nil until the list is converted
 ---@return string|nil errorCode 'catalog_not_ready'
 CreateExport('GetEmoteCatalog', function()
@@ -37,7 +38,7 @@ CreateExport('GetEmoteCatalog', function()
     for name, data in pairs(SharedEmoteData) do push(name, data, EmoteType.SHARED) end
     for name, data in pairs(ExpressionData) do push(name, data, EmoteType.EXPRESSIONS) end
     for name, data in pairs(WalkData) do push(name, data, EmoteType.WALKS) end
-    for name, glyph in pairs(EmojiData) do
+    for name, glyph in pairs(Config.EmojiMenuEnabled ~= false and EmojiData or {}) do
         entries[#entries + 1] = { name = name, emoteType = EmoteType.EMOJI, emoji = glyph }
     end
 

@@ -64,6 +64,25 @@ do
     check('no key out of the list', exported.SetEmoteBind(3, 'sit', 'Emotes') == false and #calls == 3)
 end
 
+-- emojis turned off by the convar (PRODUCTION-SERVER#1028)
+do
+    Config.EmojiMenuEnabled = false
+    dofile('client/External.lua')
+    local entries, emojis = exported.GetEmoteCatalog(), 0
+    for _, entry in ipairs(entries) do
+        if entry.emoteType == 'Emojis' then emojis = emojis + 1 end
+    end
+    check('no emoji in the catalogue when they are off', #entries == 4 and emojis == 0)
+    Config.EmojiMenuEnabled = nil
+
+    local file = assert(io.open('config.lua', 'r'))
+    check('the convar turns them off', file:read('a'):find("EmojiMenuEnabled = GetConvarInt('rpemotes:emojis', 1) == 1", 1, true) ~= nil)
+    file:close()
+    file = assert(io.open('server/emojis.lua', 'r'))
+    check('the server shows none either', file:read('a'):find('if not Config.EmojiMenuEnabled then return end', 1, true) ~= nil)
+    file:close()
+end
+
 -- the two places of client/EmoteMenu.lua, and the file in the manifest
 do
     local file = assert(io.open('client/EmoteMenu.lua', 'r'))
