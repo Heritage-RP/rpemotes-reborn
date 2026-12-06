@@ -17,6 +17,7 @@ end
 
 RegisterNetEvent('rpemotes:server:shareEmoji', function(emoji)
     local source = source
+    if not Config.EmojiMenuEnabled then return end
     if not Player(source).state.canEmote then return end
 
     if emojiCooldowns[source] and GetGameTimer() < emojiCooldowns[source] then

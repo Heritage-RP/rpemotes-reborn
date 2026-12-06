@@ -36,7 +36,9 @@ Config = {
 
 
     -- Emoji Menu
-    EmojiMenuEnabled = true, -- enables Emoji menu for all users
+    -- `setr rpemotes:emojis 0` turns them off: no emoji menu, none in the catalogue of another menu, none shown over
+    -- a head (fork patch, PRODUCTION-SERVER#1028). 1 by default, as upstream.
+    EmojiMenuEnabled = GetConvarInt('rpemotes:emojis', 1) == 1, -- enables Emoji menu for all users
     EmojiMenuAnimalsOnly = false, -- If true, only non-human peds can use emojis
     MaxEmojisPerPlayer = 3,     -- Max emojis that can stack (client-side)
     EmojiCooldownMs = 2500,     -- Cooldown between sends in ms (server-side)
