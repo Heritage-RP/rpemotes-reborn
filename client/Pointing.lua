@@ -105,15 +105,21 @@ end
 
 -- Commands & KeyMapping --
 if Config.PointingEnabled then
-    RegisterCommand('pointing', function()
+    local function PointingCommand()
         if IsPedInAnyVehicle(PlayerPedId(), false) and not Config.PointingInCar then
             return
         end
         StartPointing()
-    end, false)
+    end
+    RegisterCommand('pointing', PointingCommand, false)
 
     if Config.PointingKeybindEnabled then
-        RegisterKeyMapping("pointing", Translate('register_pointing'), "keyboard", Config.PointingKeybind)
+        -- Fork patch (PATCHES.md): the key mapping is its own command. FiveM keeps the key a player first had for a
+        -- mapping, so the players who had `pointing` on B kept it after the default moved to Y; a new command name
+        -- gives everyone the default of the config again.
+        RegisterCommand('+pointing', PointingCommand, false)
+        RegisterCommand('-pointing', function() end, false) -- This needs to be here to prevent warnings in chat
+        RegisterKeyMapping('+pointing', Translate('register_pointing'), "keyboard", Config.PointingKeybind)
     end
 
     TriggerEvent('chat:addSuggestion', '/pointing', Translate('pointing'))
