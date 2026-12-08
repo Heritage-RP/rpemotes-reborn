@@ -436,6 +436,23 @@ local function CrawlKeyPressed()
 end
 
 
+---Stops crouching and lying prone, as the cancel key stops an emote (fork patch, PATCHES.md). Prone, the player gets up
+---with the exit animation; not in the middle of a transition (going prone, turning over).
+---@return boolean stopped true when the player was crouched or prone
+function StopCrouchAndProne()
+    local stopped = false
+    if IsProne and not inAction then
+        IsProne = false
+        stopped = true
+    end
+    if isCrouched then
+        isCrouched = false
+        stopped = true
+    end
+    return stopped
+end
+
+
 -- Commands & KeyMapping --
 if Config.CrouchEnabled then
     if Config.CrouchKeybindEnabled then

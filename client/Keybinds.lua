@@ -12,7 +12,11 @@ end)
 
 RegisterCommand('e', function(source, args, raw) EmoteCommandStart(args) end, false)
 RegisterCommand('emote', function(source, args, raw) EmoteCommandStart(args) end, false)
-RegisterCommand('emotecancel', function() EmoteCancel() end, false)
+-- Fork patch (PATCHES.md): the cancel key also gets the player up from crouching or crawling.
+RegisterCommand('emotecancel', function()
+    StopCrouchAndProne()
+    EmoteCancel()
+end, false)
 
 if Config.MenuKeybindEnabled then
     RegisterCommand('emoteui', function() OpenEmoteMenu() end, false)
