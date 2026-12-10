@@ -437,11 +437,11 @@ end
 
 
 ---Stops crouching and lying prone, as the cancel key stops an emote (fork patch, PATCHES.md). Prone, the player gets up
----with the exit animation; not in the middle of a transition (going prone, turning over).
+---with the exit animation; in the middle of a move (going prone, turning over), once that move is over.
 ---@return boolean stopped true when the player was crouched or prone
 function StopCrouchAndProne()
     local stopped = false
-    if IsProne and not inAction then
+    if IsProne then
         IsProne = false
         stopped = true
     end
