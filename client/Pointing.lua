@@ -111,7 +111,11 @@ if Config.PointingEnabled then
         end
         StartPointing()
     end
-    RegisterCommand('pointing', PointingCommand, false)
+    -- Fork patch (PATCHES.md): no command is named `pointing` any more, the chat command is /point. FiveM writes every
+    -- key a player had for a key mapping back to fivem.cfg (`rbind rpemotes-reborn KEYBOARD B "pointing"`) and runs it
+    -- whenever this resource is started and a command of that name exists, even once the mapping is no longer
+    -- registered: the players who had pointing on B kept pointing on B (and opened the portable device with it).
+    RegisterCommand('point', PointingCommand, false)
 
     if Config.PointingKeybindEnabled then
         -- Fork patch (PATCHES.md): the key mapping is its own command. FiveM keeps the key a player first had for a
@@ -122,7 +126,7 @@ if Config.PointingEnabled then
         RegisterKeyMapping('+pointing', Translate('register_pointing'), "keyboard", Config.PointingKeybind)
     end
 
-    TriggerEvent('chat:addSuggestion', '/pointing', Translate('pointing'))
+    TriggerEvent('chat:addSuggestion', '/point', Translate('pointing'))
 end
 
 
